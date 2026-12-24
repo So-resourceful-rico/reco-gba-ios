@@ -56,6 +56,7 @@ add_file("VBAmBridge.mm", "sourcecode.cpp.objcpp")
 add_file("VBAmBridge.h", "sourcecode.c.h")
 add_file("VBAmiOS/VBAmiOS-Bridging-Header.h", "sourcecode.c.h")
 add_file("VBAmiOS/Info.plist", "text.plist.xml")
+add_file("VBAmiOS/VBAmiOS.entitlements", "text.plist.xml")
 add_file("VBAmiOS/LICENSE.txt", "text.plain")
 add_file("VBAmiOS/Assets.xcassets", "folder.assetcatalog")
 # Bundled localization folders (copied as <lang>.lproj/Localizable.strings).
@@ -249,6 +250,7 @@ w("\t\t};")
 
 target_common = {
     "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
+    "CODE_SIGN_ENTITLEMENTS": '"$(SRCROOT)/VBAmiOS/VBAmiOS.entitlements"',
     "CURRENT_PROJECT_VERSION": "1",
     "GENERATE_INFOPLIST_FILE": "NO",
     "INFOPLIST_FILE": '"$(SRCROOT)/VBAmiOS/Info.plist"',
