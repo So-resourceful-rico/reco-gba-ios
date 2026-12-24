@@ -273,7 +273,7 @@ final class DPadControl: UIControl {
         isExclusiveTouch = false
         isAccessibilityElement = true
         accessibilityTraits = .adjustable
-        accessibilityLabel = "方向摇杆"
+        accessibilityLabel = L("方向摇杆")
     }
 
     required init?(coder: NSCoder) { fatalError("init(coder:) is not used") }
@@ -348,13 +348,13 @@ final class DPadControl: UIControl {
     }
 
     private func directionLabel(_ mask: UInt32) -> String {
-        if mask == 0 { return "中" }
+        if mask == 0 { return L("中") }
         let names: [(UInt32, String)] = [
-            (GBAKey.up, "上"), (GBAKey.down, "下"),
-            (GBAKey.left, "左"), (GBAKey.right, "右"),
+            (GBAKey.up, L("上")), (GBAKey.down, L("下")),
+            (GBAKey.left, L("左")), (GBAKey.right, L("右")),
         ]
         let active = names.filter { mask & $0.0 != 0 }.map(\.1)
-        return active.isEmpty ? "方向" : active.joined()
+        return active.isEmpty ? L("方向") : active.joined()
     }
 
     override func draw(_ rect: CGRect) {

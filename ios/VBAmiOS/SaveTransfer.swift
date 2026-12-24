@@ -46,7 +46,7 @@ final class SaveTransfer {
     func makeArchive() -> Result<Data, Error> {
         guard documentsURL != nil else {
             return .failure(NSError(domain: "SaveTransfer", code: 1,
-                                    userInfo: [NSLocalizedDescriptionKey: "找不到存档目录"]))
+                                    userInfo: [NSLocalizedDescriptionKey: L("找不到存档目录")]))
         }
         // Flush the in-game (.sav) data first so the archive is current.
         NotificationCenter.default.post(name: .vbamFlushBattery, object: nil)
@@ -58,7 +58,7 @@ final class SaveTransfer {
         }
         guard !entries.isEmpty else {
             return .failure(NSError(domain: "SaveTransfer", code: 2,
-                                    userInfo: [NSLocalizedDescriptionKey: "没有可导出的存档"]))
+                                    userInfo: [NSLocalizedDescriptionKey: L("没有可导出的存档")]))
         }
         return .success(ZipArchive.archive(entries: entries))
     }
@@ -79,7 +79,7 @@ final class SaveTransfer {
     func restore(from data: Data) -> Result<Int, Error> {
         guard let documentsURL else {
             return .failure(NSError(domain: "SaveTransfer", code: 3,
-                                    userInfo: [NSLocalizedDescriptionKey: "找不到存档目录"]))
+                                    userInfo: [NSLocalizedDescriptionKey: L("找不到存档目录")]))
         }
         let entries: [ZipArchive.Entry]
         do {
@@ -106,7 +106,7 @@ final class SaveTransfer {
         }
         guard restored > 0 else {
             return .failure(NSError(domain: "SaveTransfer", code: 4,
-                                    userInfo: [NSLocalizedDescriptionKey: "存档包里没有可恢复的文件"]))
+                                    userInfo: [NSLocalizedDescriptionKey: L("存档包里没有可恢复的文件")]))
         }
         return .success(restored)
     }

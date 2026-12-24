@@ -25,9 +25,9 @@ final class OrientationController: ObservableObject {
 
         var shortLabel: String {
             switch self {
-            case .portrait: return "竖屏"
-            case .landscape: return "横屏"
-            case .fullscreen: return "全屏"
+            case .portrait: return L("竖屏")
+            case .landscape: return L("横屏")
+            case .fullscreen: return L("全屏")
             }
         }
 

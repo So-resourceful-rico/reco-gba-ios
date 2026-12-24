@@ -22,7 +22,7 @@ struct SaveSlot: Identifiable, Hashable {
 final class EmulatorEngine: ObservableObject {
     let objectWillChange = ObservableObjectPublisher()
     private(set) var isRunning = false
-    var status = "请选择 ROM 文件" {
+    var status = L("请选择 ROM 文件") {
         didSet { notify() }
     }
     var romName = "" {
@@ -146,7 +146,7 @@ final class EmulatorEngine: ObservableObject {
         }
 
         guard loaded else {
-            DispatchQueue.main.async { self.status = "无法识别或加载 ROM：\(name)" }
+            DispatchQueue.main.async { self.status = String(format: L("无法识别或加载 ROM：%@"), name) }
             return false
         }
 
@@ -182,12 +182,12 @@ final class EmulatorEngine: ObservableObject {
             self.isPaused = false
             self.speed = 1.0
             self.romName = name
-            self.status = "运行中：\(name)"
+            self.status = String(format: L("运行中：%@"), name)
             vbam_set_paused(false)
             vbam_set_speed(1.0)
             vbam_set_muted(self.isMuted)
             self.objectWillChange.send()
-            if restoredSave { self.showToast("已读取游戏内存档") }
+            if restoredSave { self.showToast(L("已读取游戏内存档")) }
         }
 #if DEBUG
         startAudioProbe()
@@ -260,7 +260,7 @@ final class EmulatorEngine: ObservableObject {
             guard let self, self.sessionGeneration == generation else { return }
             self.isRunning = false
             self.isPaused = false
-            if self.status.hasPrefix("运行中") { self.status = "模拟已停止" }
+            if self.status.hasPrefix(L("运行中")) { self.status = L("模拟已停止") }
             self.objectWillChange.send()
         }
     }
@@ -303,7 +303,7 @@ final class EmulatorEngine: ObservableObject {
         guard isRunning else { return }
         let willPause = !isPaused
         setPaused(willPause)
-        showToast(willPause ? "已暂停" : "继续游戏")
+        showToast(willPause ? L("已暂停") : L("继续游戏"))
     }
 
     /// Force-pause when the app leaves the foreground. Unlike togglePause
@@ -328,14 +328,14 @@ final class EmulatorEngine: ObservableObject {
     func toggleMute() {
         isMuted.toggle()
         vbam_set_muted(isMuted)
-        showToast(isMuted ? "已静音" : "声音已开启")
+        showToast(isMuted ? L("已静音") : L("声音已开启"))
     }
 
     func setSpeed(_ value: Double) {
         guard isRunning, value != speed else { return }
         speed = value
         vbam_set_speed(Float(value))
-        showToast(value == 1 ? "正常速度" : "\(speedLabel(value))× 倍速")
+        showToast(value == 1 ? L("正常速度") : String(format: L("%@× 倍速"), speedLabel(value)))
     }
 
     private func speedLabel(_ value: Double) -> String {
@@ -347,7 +347,7 @@ final class EmulatorEngine: ObservableObject {
     /// Manual, timestamped snapshot. It never overwrites an earlier one.
     func saveState() {
         guard let base = stateBaseName else {
-            showToast("存档失败：没有正在运行的游戏")
+            showToast(L("存档失败：没有正在运行的游戏"))
             return
         }
         let now = Date()
@@ -359,11 +359,11 @@ final class EmulatorEngine: ObservableObject {
             attempt += 1
         }
         guard let path = stateURL(named: name)?.path else {
-            showToast("存档失败：无法写入存档目录")
+            showToast(L("存档失败：无法写入存档目录"))
             return
         }
         let ok = writeState(path: path)
-        showToast(ok ? "已存档 · \(timeLabel(now))" : "存档失败")
+        showToast(ok ? String(format: L("已存档 · %@"), timeLabel(now)) : L("存档失败"))
         if ok { _ = vbam_battery_save() }
         notify()
     }
@@ -388,15 +388,15 @@ final class EmulatorEngine: ObservableObject {
 
             if name == autoName {
                 slots.append(SaveSlot(id: name, kind: .auto,
-                                      title: "自动存档",
-                                      detail: "实时更新 · \(timeLabel(modified))",
+                                      title: L("自动存档"),
+                                      detail: String(format: L("实时更新 · %@"), timeLabel(modified)),
                                       date: modified, url: url))
             } else if name.hasPrefix(manualPrefix) && name.hasSuffix(".state") {
                 let raw = String(name.dropFirst(manualPrefix.count).dropLast(".state".count))
                 let date = manualStampFormatter.date(from: String(raw.prefix(15))) ?? modified
                 slots.append(SaveSlot(id: name, kind: .manual,
                                       title: dateLabel(date),
-                                      detail: "手动存档",
+                                      detail: L("手动存档"),
                                       date: date, url: url))
             }
         }
@@ -409,7 +409,7 @@ final class EmulatorEngine: ObservableObject {
 
     func loadState(from slot: SaveSlot) {
         guard isRunning else {
-            showToast("没有正在运行的游戏")
+            showToast(L("没有正在运行的游戏"))
             return
         }
         let ok = readState(path: slot.url.path)
@@ -421,8 +421,8 @@ final class EmulatorEngine: ObservableObject {
             refreshFrameFromCore()
         }
         showToast(ok
-            ? "已读取\(slot.kind == .auto ? "自动存档" : "手动存档")"
-            : "读档失败")
+            ? String(format: L("已读取%@"), slot.kind == .auto ? L("自动存档") : L("手动存档"))
+            : L("读档失败"))
     }
 
     /// Copies the core's current framebuffer into the view immediately, even
@@ -442,7 +442,7 @@ final class EmulatorEngine: ObservableObject {
     func deleteState(_ slot: SaveSlot) {
         guard slot.kind == .manual else { return }
         try? FileManager.default.removeItem(at: slot.url)
-        showToast("已删除存档")
+        showToast(L("已删除存档"))
         notify()
     }
 
@@ -502,7 +502,7 @@ final class EmulatorEngine: ObservableObject {
 
     private func dateLabel(_ date: Date) -> String {
         let formatter = DateFormatter()
-        formatter.dateFormat = "MM月dd日 HH:mm:ss"
+        formatter.dateFormat = L("MM月dd日 HH:mm:ss")
         return formatter.string(from: date)
     }
 

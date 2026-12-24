@@ -185,32 +185,32 @@ struct ContentView: View {
                              enabled: engine.isRunning) {
                 engine.saveState()
             }
-            .accessibilityLabel("存档")
+            .accessibilityLabel(L("存档"))
 
             IconActionButton(symbol: "square.and.arrow.up",
                              enabled: engine.isRunning) {
                 engine.saveSheet.isPresented = true
             }
-            .accessibilityLabel("读档")
+            .accessibilityLabel(L("读档"))
 
             IconActionButton(symbol: engine.isPaused ? "play.fill" : "pause.fill",
                              active: engine.isPaused, enabled: engine.isRunning) {
                 engine.togglePause()
             }
-            .accessibilityLabel(engine.isPaused ? "继续" : "暂停")
+            .accessibilityLabel(engine.isPaused ? L("继续") : L("暂停"))
 
             IconActionButton(symbol: engine.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill",
                              active: engine.isMuted, enabled: engine.isRunning) {
                 engine.toggleMute()
             }
-            .accessibilityLabel(engine.isMuted ? "取消静音" : "静音")
+            .accessibilityLabel(engine.isMuted ? L("取消静音") : L("静音"))
 
             speedButton(size: 34, tone: .system)
 
             IconActionButton(symbol: engine.isRunning ? "stop.fill" : "folder") {
                 if engine.isRunning { engine.stop() } else { pickROM() }
             }
-            .accessibilityLabel(engine.isRunning ? "停止" : "选择 ROM")
+            .accessibilityLabel(engine.isRunning ? L("停止") : L("选择 ROM"))
         }
     }
 
@@ -219,10 +219,10 @@ struct ContentView: View {
     /// as a small badge.
     private func speedButton(size: CGFloat, tone: IconButtonTone) -> some View {
         Menu {
-            Picker("速度", selection: Binding(get: { engine.speed },
+            Picker(L("速度"), selection: Binding(get: { engine.speed },
                                              set: { engine.setSpeed($0) })) {
                 Text("0.5×").tag(0.5)
-                Text("1× 正常").tag(1.0)
+                Text(L("1× 正常")).tag(1.0)
                 Text("2×").tag(2.0)
                 Text("4×").tag(4.0)
             }
@@ -232,7 +232,7 @@ struct ContentView: View {
                        badge: engine.speed == 1 ? nil : speedBadge)
         }
         .disabled(!engine.isRunning)
-        .accessibilityLabel("播放速度")
+        .accessibilityLabel(L("播放速度"))
     }
 
     private var speedBadge: String {
@@ -248,21 +248,21 @@ struct ContentView: View {
         } label: {
             Image(systemName: "rotate.right")
         }
-        .accessibilityLabel("切换屏幕方向，当前\(orientation.mode.shortLabel)")
+        .accessibilityLabel(String(format: L("切换屏幕方向，当前%@"), orientation.mode.shortLabel))
     }
 
     private var legalBarButton: some View {
         Button { engine.saveSheet.isLegalPresented = true } label: {
             Image(systemName: "info.circle")
         }
-        .accessibilityLabel("关于与声明")
+        .accessibilityLabel(L("关于与声明"))
     }
 
     private var legalIconButton: some View {
         IconActionButton(symbol: "info.circle", size: 24, tone: .dark) {
             engine.saveSheet.isLegalPresented = true
         }
-        .accessibilityLabel("关于与声明")
+        .accessibilityLabel(L("关于与声明"))
     }
 
     private func offerMigrationIfNeeded() -> Bool {
@@ -530,7 +530,7 @@ struct ContentView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(expanded ? "收起工具按钮" : "展开存取档按钮")
+            .accessibilityLabel(expanded ? L("收起工具按钮") : L("展开存取档按钮"))
         }
 
         private var chevron: some View {
@@ -575,27 +575,27 @@ struct ContentView: View {
                              enabled: engine.isRunning) {
                 engine.saveState()
             }
-            .accessibilityLabel("存档")
+            .accessibilityLabel(L("存档"))
 
             IconActionButton(symbol: "square.and.arrow.up", size: 24, tone: .dark,
                              enabled: engine.isRunning) {
                 engine.saveSheet.isPresented = true
             }
-            .accessibilityLabel("读档")
+            .accessibilityLabel(L("读档"))
 
             IconActionButton(symbol: engine.isPaused ? "play.fill" : "pause.fill",
                              size: 24, tone: .dark, active: engine.isPaused,
                              enabled: engine.isRunning) {
                 engine.togglePause()
             }
-            .accessibilityLabel(engine.isPaused ? "继续" : "暂停")
+            .accessibilityLabel(engine.isPaused ? L("继续") : L("暂停"))
 
             IconActionButton(symbol: engine.isMuted ? "speaker.slash.fill" : "speaker.wave.2.fill",
                              size: 24, tone: .dark, active: engine.isMuted,
                              enabled: engine.isRunning) {
                 engine.toggleMute()
             }
-            .accessibilityLabel(engine.isMuted ? "取消静音" : "静音")
+            .accessibilityLabel(engine.isMuted ? L("取消静音") : L("静音"))
 
             speedButton(size: 24, tone: .dark)
 
@@ -603,13 +603,13 @@ struct ContentView: View {
                              size: 24, tone: .dark) {
                 if engine.isRunning { engine.stop() } else { pickROM() }
             }
-            .accessibilityLabel(engine.isRunning ? "停止" : "选择 ROM")
+            .accessibilityLabel(engine.isRunning ? L("停止") : L("选择 ROM"))
 
             IconActionButton(symbol: "rotate.right", size: 24, tone: .dark) {
                 orientation.cycle()
                 engine.showToast(orientation.mode.shortLabel)
             }
-            .accessibilityLabel("切换屏幕方向，当前\(orientation.mode.shortLabel)")
+            .accessibilityLabel(String(format: L("切换屏幕方向，当前%@"), orientation.mode.shortLabel))
 
             legalIconButton
         }
@@ -634,7 +634,7 @@ struct ContentView: View {
                         Text(engine.status)
                             .font(.subheadline)
                             .foregroundStyle(.white.opacity(0.65))
-                        Button("选择 ROM") { pickROM() }
+                        Button(L("选择 ROM")) { pickROM() }
                             .buttonStyle(.borderedProminent)
                     }
                 }
@@ -650,9 +650,9 @@ struct ContentView: View {
                         VStack(spacing: 10) {
                             Image(systemName: "pause.fill")
                                 .font(.system(size: 30, weight: .bold))
-                            Text("已暂停")
+                            Text(L("已暂停"))
                                 .font(.subheadline.weight(.semibold))
-                            Text("点击屏幕继续")
+                            Text(L("点击屏幕继续"))
                                 .font(.caption)
                                 .foregroundStyle(.white.opacity(0.62))
                         }
@@ -697,7 +697,7 @@ struct ContentView: View {
             let data = try Data(contentsOf: url)
             _ = engine.load(data: data, name: url.lastPathComponent)
         } catch {
-            engine.status = "读取 ROM 失败：\(error.localizedDescription)"
+            engine.status = String(format: L("读取 ROM 失败：%@"), error.localizedDescription)
         }
     }
 
@@ -733,8 +733,8 @@ struct LoadStateSheet: View {
 
     private var icloudStatus: String {
         SaveTransfer.shared.iCloudAvailable
-            ? "iCloud 自动同步已开启：切到后台会自动备份，重装后可自动恢复。"
-            : "iCloud 未启用。请用「导出备份」把存档存到文件 App，重装后用「导入备份」恢复。"
+            ? L("iCloud 自动同步已开启：切到后台会自动备份，重装后可自动恢复。")
+            : L("iCloud 未启用。请用「导出备份」把存档存到文件 App，重装后用「导入备份」恢复。")
     }
 
     /// Timestamped base name so exports never overwrite each other and the
@@ -749,7 +749,7 @@ struct LoadStateSheet: View {
     private func prepareExport() {
         guard !model.isBusy else { return }
         model.isBusy = true
-        model.busyLabel = "正在打包备份…"
+        model.busyLabel = L("正在打包备份…")
         // Packing a 16 MB ROM plus snapshots is slow enough to freeze the UI;
         // do it off the main thread, then present the exporter once ready.
         DispatchQueue.global(qos: .userInitiated).async {
@@ -761,7 +761,7 @@ struct LoadStateSheet: View {
                     model.exportData = data
                     model.isExporting = true
                 case .failure(let error):
-                    engine.showToast("导出失败：\(error.localizedDescription)")
+                    engine.showToast(String(format: L("导出失败：%@"), error.localizedDescription))
                 }
             }
         }
@@ -772,21 +772,21 @@ struct LoadStateSheet: View {
         let accessing = url.startAccessingSecurityScopedResource()
         defer { if accessing { url.stopAccessingSecurityScopedResource() } }
         guard let data = try? Data(contentsOf: url) else {
-            engine.showToast("读取存档包失败")
+            engine.showToast(L("读取存档包失败"))
             return
         }
         model.isBusy = true
-        model.busyLabel = "正在恢复备份…"
+        model.busyLabel = L("正在恢复备份…")
         DispatchQueue.global(qos: .userInitiated).async {
             let outcome = SaveTransfer.shared.restore(from: data)
             DispatchQueue.main.async {
                 model.isBusy = false
                 switch outcome {
                 case .success(let count):
-                    engine.showToast("已恢复 \(count) 个文件，请重新打开游戏")
+                    engine.showToast(String(format: L("已恢复 %lld 个文件，请重新打开游戏"), count))
                     refresh()
                 case .failure(let error):
-                    engine.showToast("导入失败：\(error.localizedDescription)")
+                    engine.showToast(String(format: L("导入失败：%@"), error.localizedDescription))
                 }
             }
         }
@@ -800,9 +800,9 @@ struct LoadStateSheet: View {
                         Image(systemName: "square.stack.3d.up.slash")
                             .font(.system(size: 38))
                             .foregroundStyle(.secondary)
-                        Text("还没有存档")
+                        Text(L("还没有存档"))
                             .font(.headline)
-                        Text("游戏中会自动保存；点击存档按钮可添加带时间的手动存档。")
+                        Text(L("游戏中会自动保存；点击存档按钮可添加带时间的手动存档。"))
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
@@ -812,10 +812,10 @@ struct LoadStateSheet: View {
                 } else {
                     List {
                         if let autoSlot {
-                            Section("默认存档") { row(for: autoSlot) }
+                            Section(L("默认存档")) { row(for: autoSlot) }
                         }
                         if !manualSlots.isEmpty {
-                            Section("手动存档") {
+                            Section(L("手动存档")) {
                                 ForEach(manualSlots) { slot in row(for: slot) }
                             }
                         }
@@ -828,7 +828,7 @@ struct LoadStateSheet: View {
                         Button {
                             prepareExport()
                         } label: {
-                            Label("导出备份", systemImage: "square.and.arrow.up.on.square")
+                            Label(L("导出备份"), systemImage: "square.and.arrow.up.on.square")
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.borderedProminent)
@@ -837,7 +837,7 @@ struct LoadStateSheet: View {
                         Button {
                             model.isImporting = true
                         } label: {
-                            Label("导入备份", systemImage: "square.and.arrow.down.on.square")
+                            Label(L("导入备份"), systemImage: "square.and.arrow.down.on.square")
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.bordered)
@@ -852,23 +852,23 @@ struct LoadStateSheet: View {
                 .padding(.horizontal, 16)
                 .padding(.bottom, 8)
             }
-            .navigationTitle("存档管理")
+            .navigationTitle(L("存档管理"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("完成") { dismiss() }
+                    Button(L("完成")) { dismiss() }
                 }
             }
             .onAppear(perform: refresh)
             .confirmationDialog(
-                "删除这个手动存档？",
+                L("删除这个手动存档？"),
                 isPresented: Binding(
                     get: { model.pendingDelete != nil },
                     set: { if !$0 { model.pendingDelete = nil } }
                 ),
                 presenting: model.pendingDelete
             ) { slot in
-                Button("删除", role: .destructive) {
+                Button(L("删除"), role: .destructive) {
                     engine.deleteState(slot)
                     model.pendingDelete = nil
                     refresh()
@@ -889,8 +889,8 @@ struct LoadStateSheet: View {
                 defaultFilename: exportBaseName()
             ) { result in
                 switch result {
-                case .success: engine.showToast("存档已导出")
-                case .failure: engine.showToast("导出已取消")
+                case .success: engine.showToast(L("存档已导出"))
+                case .failure: engine.showToast(L("导出已取消"))
                 }
             }
             // Only our private archive type is offered; every other file in
@@ -949,7 +949,7 @@ struct LoadStateSheet: View {
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             if slot.kind == .manual {
                 Button(role: .destructive) { model.pendingDelete = slot } label: {
-                    Label("删除", systemImage: "trash")
+                    Label(L("删除"), systemImage: "trash")
                 }
             }
         }

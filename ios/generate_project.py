@@ -47,6 +47,7 @@ swift_files = [
     "VBAmiOS/SaveTransfer.swift",
     "VBAmiOS/LegalView.swift",
     "VBAmiOS/MigrationView.swift",
+    "VBAmiOS/Localization.swift",
 ]
 for f in swift_files:
     add_file(f, "sourcecode.swift")
@@ -57,8 +58,17 @@ add_file("VBAmiOS/VBAmiOS-Bridging-Header.h", "sourcecode.c.h")
 add_file("VBAmiOS/Info.plist", "text.plist.xml")
 add_file("VBAmiOS/LICENSE.txt", "text.plain")
 add_file("VBAmiOS/Assets.xcassets", "folder.assetcatalog")
+# Bundled localization folders (copied as <lang>.lproj/Localizable.strings).
+LOCALIZATION_DIRS = [
+    "VBAmiOS/zh-Hans.lproj",
+    "VBAmiOS/zh-Hant.lproj",
+    "VBAmiOS/en.lproj",
+    "VBAmiOS/ja.lproj",
+]
+for d in LOCALIZATION_DIRS:
+    add_file(d, "folder")
 # Bundled resources (compiled by actool, not copied).
-RESOURCE_FILES = ["VBAmiOS/Assets.xcassets", "VBAmiOS/LICENSE.txt"]
+RESOURCE_FILES = ["VBAmiOS/Assets.xcassets", "VBAmiOS/LICENSE.txt"] + LOCALIZATION_DIRS
 product_id = oid()
 product_name = "VBAmiOS.app"
 files["__product__"] = (product_id, "wrapper.application", product_name)
