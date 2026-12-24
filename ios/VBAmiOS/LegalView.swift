@@ -6,7 +6,7 @@ import UIKit
 /// Corresponding Source of this iOS port (the `ios/` directory plus the
 /// modified core build files), as required by GPLv2 for paid distribution.
 enum AppLegal {
-    static let appName = "回响匣 GBA"
+    static let appName = "Reco GBA"
     static let coreName = "VBA-M"
     static let coreLicense = "GNU General Public License v2"
     static let upstreamURL = "https://github.com/visualboyadvance-m/visualboyadvance-m"

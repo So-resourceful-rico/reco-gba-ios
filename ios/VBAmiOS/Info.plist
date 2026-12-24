@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>回响匣 GBA</string>
+	<string>Reco GBA</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -42,7 +42,7 @@
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>回响匣 GBA 存档备份</string>
+			<string>Reco GBA 存档备份</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>
@@ -57,7 +57,7 @@
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>回响匣 GBA 存档备份</string>
+			<string>Reco GBA 存档备份</string>
 			<key>LSHandlerRank</key>
 			<string>Owner</string>
 			<key>CFBundleTypeRole</key>

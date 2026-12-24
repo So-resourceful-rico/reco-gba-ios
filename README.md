@@ -1,6 +1,6 @@
-# 回响匣 GBA — iOS 移植源码
+# Reco GBA — iOS 移植源码
 
-本仓库是 App Store 应用「回响匣 GBA」（Bundle ID `com.recobox.gba`）的**完整对应源代码（Corresponding Source）**，依 **GNU General Public License v2** 发布，可自由获取、修改、编译与再分发，无需额外付费。许可证全文见 [LICENSE.txt](LICENSE.txt)。
+本仓库是 App Store 应用「Reco GBA」（Bundle ID `com.recobox.gba`）的**完整对应源代码（Corresponding Source）**，依 **GNU General Public License v2** 发布，可自由获取、修改、编译与再分发，无需额外付费。许可证全文见 [LICENSE.txt](LICENSE.txt)。
 
 本应用不内置、不分发、不提供下载任何游戏 ROM、BIOS、固件或游戏素材；GBA BIOS 采用 HLE 高级模拟实现。请仅导入您依法拥有或已获授权的游戏文件。
 

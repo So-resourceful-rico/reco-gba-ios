@@ -30,7 +30,7 @@ final class SaveSheetModel: ObservableObject {
     var isFirstLaunch = false { didSet { changed() } }
 }
 
-/// Custom file type for RecoBox GBA save backups. Declared in Info.plist so the
+/// Custom file type for Reco GBA save backups. Declared in Info.plist so the
 /// Files picker greys out anything that is not one of these archives.
 /// Both the new .rcbg and legacy .vbamsave extensions map to this type.
 extension UTType {
@@ -84,7 +84,7 @@ struct ContentView: View {
                 .statusBarHidden(isLandscape)
                 .persistentSystemOverlays(isLandscape ? .hidden : .automatic)
             }
-            .navigationTitle("回响匣 GBA")
+            .navigationTitle("Reco GBA")
             .navigationBarTitleDisplayMode(.inline)
             .onAppear {
                 orientation.syncOnLaunch()
@@ -743,7 +743,7 @@ struct LoadStateSheet: View {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyyMMdd-HHmmss"
         formatter.locale = Locale(identifier: "en_US_POSIX")
-        return "RecoBox-GBA-saves-\(formatter.string(from: Date()))"
+        return "Reco-GBA-saves-\(formatter.string(from: Date()))"
     }
 
     private func prepareExport() {

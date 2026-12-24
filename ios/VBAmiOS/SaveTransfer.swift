@@ -13,7 +13,7 @@ final class SaveTransfer {
 
     /// File name used inside the archive. Kept stable so imports are simple.
     /// The private extension distinguishes our backups from plain zips.
-    static let archiveName = "RecoBox-GBA-saves.rcbg"
+    static let archiveName = "Reco-GBA-saves.rcbg"
 
     private let fm = FileManager.default
     private var documentsURL: URL? {
