@@ -10,7 +10,7 @@ enum AppLegal {
     static let coreName = "VBA-M"
     static let coreLicense = "GNU General Public License v2"
     static let upstreamURL = "https://github.com/visualboyadvance-m/visualboyadvance-m"
-    static let sourceCodeURL = "https://github.com/So-resourceful-rico/recobox-gba-ios"
+    static let sourceCodeURL = "https://github.com/So-resourceful-rico/reco-gba-ios"
     static let acknowledgementKey = "recobox.legal.acknowledged.v1"
 }
 
