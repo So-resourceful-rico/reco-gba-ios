@@ -2,17 +2,15 @@ import SwiftUI
 import UIKit
 
 /// Public legal disclosures for App Store submission.
-/// IMPORTANT: before submitting, point `sourceCodeURL` at a *public* repository
-/// carrying the complete Corresponding Source of this iOS port (the `ios/`
-/// directory plus the modified core build files), not just the upstream repo.
-/// GPLv2 paid distribution requires that source to be available to every
-/// purchaser at no additional charge.
+/// `sourceCodeURL` points to the public repository carrying the complete
+/// Corresponding Source of this iOS port (the `ios/` directory plus the
+/// modified core build files), as required by GPLv2 for paid distribution.
 enum AppLegal {
     static let appName = "回响匣 GBA"
     static let coreName = "VBA-M"
     static let coreLicense = "GNU General Public License v2"
     static let upstreamURL = "https://github.com/visualboyadvance-m/visualboyadvance-m"
-    static let sourceCodeURL = upstreamURL // TODO: replace with your public port repository
+    static let sourceCodeURL = "https://github.com/So-resourceful-rico/recobox-gba-ios"
     static let acknowledgementKey = "recobox.legal.acknowledged.v1"
 }
 
