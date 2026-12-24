@@ -33,7 +33,7 @@
 
 ## 提审前核对
 
-- [ ] `VBAmiOS/LegalView.swift` 中 `AppLegal.sourceCodeURL` 已替换为包含 `ios/` 移植代码的公开仓库地址
+- [x] `VBAmiOS/LegalView.swift` 中 `AppLegal.sourceCodeURL` 已替换为包含 `ios/` 移植代码的公开仓库地址
 - [ ] App Store Connect 已填写可访问的隐私政策 URL（内容与 App 内「隐私政策」一致）
 - [ ] 已签《付费 App 协议》、填 W-8BEN、登记本人银行账户并报名小型企业计划（佣金 12%）
 - [ ] 新 App ID 已启用 iCloud capability 并生成对应 provisioning profile
